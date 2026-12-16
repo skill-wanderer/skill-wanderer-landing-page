@@ -13,6 +13,7 @@
         <li>Web apps</li>
         <li>Mobile apps</li>
         <li>AI tools</li>
+        <li>Games</li>
       </ul>
       <p class="hero-scope-note">
         Every project is handled A to Z: product and tech planning, design, build, setup and deployment are all
@@ -64,8 +65,8 @@
               <ul class="phase-list">
                 <li>For accepted projects we build the first prototype at no cost, so both sides have something real to react to.</li>
                 <li>We review it together: what works, what needs to change, the features and integrations you need now, what can wait, and the real size of the project.</li>
-                <li>If the direction turns out to be materially off, we may build a second prototype. Otherwise we continue from the first.</li>
-                <li>With the scope clear, we confirm the exact monthly price. There is no obligation to continue just because a prototype exists.</li>
+                <li>If the direction turns out to be materially off, we may build a second prototype, also at no cost. Otherwise we continue from the first.</li>
+                <li>With the scope clear, we confirm the exact price. There is no obligation to continue just because a prototype exists.</li>
               </ul>
             </div>
             <ImageSlot name="plan/prototype" group="planSteps" class="step-image" />
@@ -91,6 +92,10 @@
           revision rounds. The difference comes after launch: a flat $20 a month covers hosting and maintenance,
           but no changes to the site.
         </p>
+        <p class="steps-note">
+          Building a bigger app, platform or game? It starts with the same free prototypes, then grows in rounds:
+          <a href="#bigger-projects">see how those work</a>.
+        </p>
       </div>
     </section>
 
@@ -99,7 +104,10 @@
       <div class="content">
         <div class="section-header">
           <h2>What You Pay</h2>
-          <p>Two plans. Neither has a development fee, so the only bill is the monthly fee.</p>
+          <p>
+            Two plans, and neither has a development fee. Building a bigger app, platform or game?
+            <a href="#bigger-projects">See how those grow</a>.
+          </p>
         </div>
 
         <div class="plan-grid">
@@ -166,6 +174,25 @@
             so it always stays yours.
           </p>
         </div>
+
+        <!-- Bigger apps, platforms and games: free prototypes as on both plans, then rounds paid as a fixed
+             monthly fee or one (blended) hourly rate. Real rates stay off the site on purpose: each is set per
+             project, and the second paragraph says why they're low. -->
+        <div id="bigger-projects" class="bigger-box">
+          <h3>Building a bigger app, platform or game?</h3>
+          <p>
+            Web apps, mobile apps, AI platforms and games that keep growing work a little differently. The
+            prototypes are free, the same as on both plans. After that, we build in rounds of two weeks to a month,
+            each adding what you need most right now, and agree how you pay: a fixed monthly fee, or one hourly
+            rate for the whole team. Before work starts you get an estimate: either a maximum that the final bill
+            usually comes in under, or a fixed price for the whole phase.
+          </p>
+          <p>
+            Our rates are set for small businesses, not corporate budgets, because we serve people without big
+            budgets and our client work funds free education. We start with what your budget can carry today. When
+            your business picks up, clients usually raise the budget, and we grow together.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -220,7 +247,7 @@
           <div class="why-card">
             <span class="why-icon">🎯</span>
             <h4>For Us</h4>
-            <p>We are paid to keep things working, which keeps us invested long after launch.</p>
+            <p>We grow when you grow, so we advise building only what you need now, and we stay invested long after launch.</p>
           </div>
           <div class="why-card">
             <span class="why-icon">⭐</span>
@@ -255,7 +282,7 @@
             <h3>Probably not a fit if…</h3>
             <ul>
               <li>You need a large platform finished in a few weeks</li>
-              <li>You want a fixed quote for a fixed spec before seeing anything</li>
+              <li>You want the whole project quoted and fixed before anything is built</li>
               <li>You only want advice, with no website or app for us to build and look after</li>
               <li>The project raises legal, reputational, or serious ethical concerns</li>
               <li>The long-term maintenance or working relationship doesn't look sustainable</li>
@@ -326,7 +353,7 @@ const faqs = [
   {
     question: 'Is it completely free?',
     answer:
-      'No. For accepted projects there is no development fee and the first prototype is free, but the monthly fee is a paid service. On the Care Plan it covers hosting, maintenance, support and occasional changes, billed monthly or quarterly. On the Simple Website Plan it covers hosting and maintenance, at $20 a month.',
+      'No. For accepted projects the prototypes are free, including a second one if the direction changes significantly, and neither plan has a development fee. The monthly fee is a paid service. On the Care Plan it covers hosting, maintenance, support and occasional changes, billed monthly or quarterly. On the Simple Website Plan it covers hosting and maintenance, at $20 a month. Bigger apps, platforms and games are built in paid rounds after the free prototypes.',
   },
   {
     question: "What's the catch?",
@@ -354,6 +381,16 @@ const faqs = [
       "A technical partner. A developer builds what you ask for. We help you work out what to ask for: what to build now and what can wait, which tech fits your budget and your stage, how to plan the work, and what your project will need next. Quan has worked as a developer, solution architect and project manager, and he brings all three to every project before launch. On the Care Plan, that partnership continues after launch. It comes with the projects we build and look after, so we don't offer it as consulting on its own.",
   },
   {
+    question: 'Will you try to sell me a bigger project?',
+    answer:
+      "Usually the opposite. Most clients come to us wanting a bigger first build. We could lock in that scope, and it would pay us more, but we usually advise starting with the smallest version that does the job. In our experience, much of a big first build goes unused or isn't needed yet. The rest can wait until you or your users show it's needed, and we would rather grow with you than bill you for it.",
+  },
+  {
+    question: 'Do you work in an agile way?',
+    answer:
+      'Yes, in plain terms. Bigger projects grow in rounds, or sprints, of two weeks to a month. Each round adds what you need most right now, one feature or several, and feedback from you and your users decides what comes next. Before work starts you get an estimate, so you know the most it can cost.',
+  },
+  {
     question: 'Do you just vibe-code it with AI?',
     answer:
       'No. AI helps us move faster, but Quan designs the architecture and reviews every change, so the project stays maintainable instead of falling apart after launch.',
@@ -377,6 +414,11 @@ const faqs = [
     question: 'How often do I pay?',
     answer:
       'On the Care Plan, monthly or quarterly, depending on your situation. We agree this with you when we confirm the price. The Simple Website Plan is paid monthly through PayPal.',
+  },
+  {
+    question: 'How are bigger apps, platforms and games priced?',
+    answer:
+      'The prototypes are free, the same as on both plans. After that, we build in rounds of two weeks to a month and agree how you pay: a fixed monthly fee, or one hourly rate for the whole team. Before work starts you get an estimate: either a maximum that the final bill usually comes in under, or a fixed price for the whole phase. Our rates are set for small businesses, not corporate budgets. When your business picks up, clients usually raise the budget, and we grow together.',
   },
   {
     question: 'What counts as a simple website?',
@@ -545,13 +587,15 @@ useSEO({
 }
 
 .hero-plan-note a,
-.steps-note a {
+.steps-note a,
+.section-header p a {
   font-weight: 600;
   text-decoration: none;
 }
 
 .hero-plan-note a:hover,
-.steps-note a:hover {
+.steps-note a:hover,
+.section-header p a:hover {
   text-decoration: underline;
 }
 
@@ -950,6 +994,35 @@ useSEO({
   opacity: 0.9;
 }
 
+/* Bigger apps, platforms and games: a fully bordered orange box, so it doesn't read as part of the two plans'
+   fee list above it. The scroll margin keeps its heading clear of the fixed navigation when linked to. */
+.bigger-box {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin: 40px auto 0;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.08), rgba(255, 217, 61, 0.03));
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  border-radius: 18px;
+  padding: 28px 32px;
+  scroll-margin-top: 100px;
+}
+
+.bigger-box h3 {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.bigger-box p {
+  margin: 0 0 12px;
+  line-height: 1.75;
+  opacity: 0.88;
+}
+
+.bigger-box p:last-child {
+  margin-bottom: 0;
+}
+
 /* ── Lock-In ──────────────────────────────────────── */
 .lockin-section {
   padding: 90px 20px;
@@ -1312,7 +1385,8 @@ useSEO({
     align-self: stretch;
   }
 
-  .care-box {
+  .care-box,
+  .bigger-box {
     padding: 24px 22px;
   }
 }

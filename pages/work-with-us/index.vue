@@ -94,6 +94,62 @@
       </div>
     </section>
 
+    <!-- Start small, then grow: scope advice that goes against our own interest, and how bigger projects grow in
+         rounds. Pricing details live on How It Works (#bigger-projects). No client names or recognizable projects
+         here: the clients who work this way today haven't agreed to be featured. -->
+    <section id="start-small" class="grow-section">
+      <div class="content">
+        <div class="section-header">
+          <h2>Start Small, Then Grow</h2>
+          <p>
+            Most clients come to us wanting a bigger first build. We could lock in that scope, and it would pay us
+            more today. We usually advise the opposite: in our experience, much of a big first build goes unused or
+            isn't needed yet, and we'd rather grow with you than bill you for it.
+          </p>
+        </div>
+
+        <ImageSlot name="work-with-us/start-small" class="grow-image" />
+
+        <div class="partner-grid">
+          <div class="build-card">
+            <div class="build-icon" aria-hidden="true">🗓️</div>
+            <h3>Grow in Rounds</h3>
+            <p>
+              Bigger apps, platforms and games grow in rounds of two weeks to a month. Each round adds what you
+              need most right now, one feature or several.
+            </p>
+          </div>
+          <div class="build-card">
+            <div class="build-icon" aria-hidden="true">🧾</div>
+            <h3>A Price You Know First</h3>
+            <p>
+              Before work starts you get an estimate: either a maximum that the final bill usually comes in under,
+              or a fixed price for the whole phase.
+            </p>
+          </div>
+          <div class="build-card">
+            <div class="build-icon" aria-hidden="true">👥</div>
+            <h3>Your Users Decide What's Next</h3>
+            <p>Feedback from you and your users shapes the next round, not a plan written before anyone used it.</p>
+          </div>
+          <div class="build-card">
+            <div class="build-icon" aria-hidden="true">🤝</div>
+            <h3>We Grow When You Grow</h3>
+            <p>
+              Our rates are set for small businesses. When your business picks up, clients usually raise the
+              budget, and we grow together.
+            </p>
+          </div>
+        </div>
+
+        <p class="partner-note grow-note">
+          See it in practice: <NuxtLink to="/work-with-us/projects/mindyminds">MindyMinds</NuxtLink> began as a
+          first version built in sprints, in under 3 months.
+          <NuxtLink to="/work-with-us/service-model#bigger-projects">How bigger projects are priced →</NuxtLink>
+        </p>
+      </div>
+    </section>
+
     <!-- Who We Help -->
     <section id="who-its-for" class="audience-section">
       <div class="content">
@@ -191,7 +247,7 @@
           <div class="build-card">
             <div class="build-icon" aria-hidden="true">📱</div>
             <h3>Apps &amp; Bigger Platforms, When You're Ready</h3>
-            <p>Mobile apps, multi-user platforms and AI products. Start small, and grow into them.</p>
+            <p>Mobile apps, games, multi-user platforms and AI products. Start small, and grow into them.</p>
             <p class="build-example">
               Example:
               <NuxtLink to="/work-with-us/projects/mindyminds">MindyMinds</NuxtLink>,
@@ -814,6 +870,26 @@ useSEO({
 
 .partner-note a:hover {
   text-decoration: underline;
+}
+
+/* Start Small, Then Grow: the proof strip's tinted band and borders, so it stands apart from the dark sections
+   on either side */
+.grow-section {
+  padding: 90px 0;
+  background: linear-gradient(135deg, rgba(255, 107, 53, 0.04) 0%, transparent 60%);
+  border-top: 1px solid rgba(255, 107, 53, 0.08);
+  border-bottom: 1px solid rgba(255, 107, 53, 0.08);
+}
+
+/* After .partner-note, so this wins: here the note ends the section */
+.grow-note {
+  margin-bottom: 0;
+}
+
+/* Same size as How It Works' lock-in image, between the intro and the cards */
+.grow-image {
+  max-width: 760px;
+  margin: 0 auto 50px;
 }
 
 /* Plan */

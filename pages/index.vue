@@ -396,7 +396,7 @@
             apart later.
           </p>
           <ul class="guide-points">
-            <li><strong>Product:</strong> what to build first, what to leave out, and what your customers really need</li>
+            <li><strong>Product:</strong> the smallest version worth launching, then what to add once your users show what they need</li>
             <li><strong>Architecture:</strong> tech that fits your budget today and leaves room to grow</li>
             <li><strong>Project:</strong> a clear plan, honest scope and updates in plain language</li>
             <li><strong>Beyond the build:</strong> on the Care Plan, help with email, tools, research and advice</li>
