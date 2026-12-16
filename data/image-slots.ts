@@ -115,6 +115,17 @@ export const imageSlots: Record<string, ImageSlotSpec> = {
       'A row of small, cozy independent workspaces at dusk, side by side like little shopfronts: a coach\'s desk with a notebook, a consultant\'s table with coffee, ' +
       'a writer\'s desk piled with books and a tiny bakery counter. Each has a laptop or phone glowing with its own simple website, and one warm path of light connects them all.',
   },
+  // "Start Small, Then Grow": the smallest version already in use, the next addition planned together, and room
+  // to grow that nobody has built yet. The sketch shows "the next addition", not one room, because a round can add
+  // several features.
+  'work-with-us/start-small': {
+    ratio: '16/9',
+    alt: 'A small lived-in cabin at dusk, with its owner and a builder planning the next addition beside chalk lines that mark where future rooms could go',
+    prompt:
+      'A small, sturdy wooden cabin at dusk that is clearly already lived in: warm light in its window, smoke curling from the chimney and a worn path to the door. ' +
+      'Beside it, the owner and a builder, both seen from behind, stand over a simple sketch of the next addition, with a few planks and tools ready nearby. ' +
+      'Faint chalk lines on the grass mark where more rooms could go someday, but nothing has been built there yet.',
+  },
   'service-model/ownership': {
     ratio: '16/9',
     alt: 'A hand holding a ring of keys in front of an open, warmly lit doorway',

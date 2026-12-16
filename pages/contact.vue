@@ -567,12 +567,12 @@ const faqs = ref<{ audience: 'hire' | 'join'; question: string; answer: string }
   {
     audience: 'hire',
     question: "What kind of projects do you take on?",
-    answer: "Websites for your business or practice, AI tools for your students or clients, booking and payments, small automations, and apps or bigger platforms when you are ready. Every project is custom-built, and we explain everything in plain language."
+    answer: "Websites for your business or practice, AI tools for your students or clients, booking and payments, small automations, and apps, games or bigger platforms when you are ready. Every project is custom-built, and we explain everything in plain language."
   },
   {
     audience: 'hire',
     question: "How does pricing work?",
-    answer: "For accepted projects there is no development fee, and we build a free working prototype first, so you see it before you commit. A small, simple website can then go on the Simple Website Plan: hosting and maintenance, with no changes after launch, for $20 a month plus your own domain. For bigger projects, or if you want changes as your business grows, the Care Plan covers hosting, maintenance, support and occasional changes, priced after the prototype review."
+    answer: "For accepted projects we build a free working prototype first, so you see it before you commit, and neither of our plans has a development fee. A small, simple website can then go on the Simple Website Plan: hosting and maintenance, with no changes after launch, for $20 a month plus your own domain. For anything bigger, or if you want changes as your business grows, the Care Plan covers hosting, maintenance, support and occasional changes, priced after the prototype review. Apps, platforms and games that keep growing are built in rounds after the free prototypes, paid as a fixed monthly fee or one hourly rate, at rates set for small businesses."
   },
   {
     audience: 'hire',
@@ -592,7 +592,7 @@ const faqs = ref<{ audience: 'hire' | 'join'; question: string; answer: string }
   {
     audience: 'hire',
     question: "What makes Skill-Wanderer different from an agency?",
-    answer: "You get a technical partner, not just code: Quan helps you decide what to build, which tech fits your budget and how to plan the work, and he often spots what your project will need before you do. There is no big upfront bill: you see a working prototype first and pay no development fee. There is no lock-in: you own your domain and can see the code. And your project helps fund free education."
+    answer: "You get a technical partner, not just code: Quan helps you decide what to build, which tech fits your budget and how to plan the work, and he often spots what your project will need before you do. He will often advise you to start smaller than you planned, even when a bigger build would pay us more. There is no big upfront bill: you see a free working prototype first, and our plans have no development fee. There is no lock-in: you own your domain and can see the code. And your project helps fund free education."
   },
   {
     audience: 'join',
