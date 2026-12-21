@@ -5,7 +5,7 @@
       <div class="hero-content">
         <h1>Cookie Policy</h1>
         <p class="hero-subtitle">How we use cookies on our website</p>
-        <p class="last-updated">Last updated: October 27, 2026</p>
+        <p class="last-updated">Last updated: December 21, 2026</p>
       </div>
     </section>
 
@@ -236,7 +236,8 @@
           <h2>Third-Party Services by Subdomain</h2>
           <p>Different parts of our platform rely on different backend services. Each is chosen for its functionality and privacy commitments. Here is a summary of the current services in use:</p>
           <ul>
-            <li><strong>Main site (skill-wanderer.com):</strong> Built with Nuxt.js. Web3Forms delivers contact form messages to our inbox, and Resend stores newsletter subscriptions and sends our emails. Neither sets cookies on the main site.</li>
+            <li><strong>Main site (skill-wanderer.com):</strong> Built with Nuxt.js. Web3Forms delivers contact form messages to our inbox and does not set cookies on the main site.</li>
+            <li><strong>Newsletter forms (all sites):</strong> Subscriptions are stored in our own database, and our emails are sent through Amazon SES. Cloudflare Turnstile checks that sign-ups come from people and not bots. It runs only when you submit the form, and any browser storage it uses is strictly necessary for that check.</li>
             <li><strong>The Dojo (dojo.skill-wanderer.com):</strong> Uses Keycloak (self-hosted) for identity and access management, and for managing the learning experience. No authentication data is shared with third-party advertising or analytics services.</li>
             <li><strong>Wanderings (wanderings.skill-wanderer.com):</strong> May use third-party services for authentication, storing comments, and community content. Anonymous reading does not involve any third-party services.</li>
           </ul>

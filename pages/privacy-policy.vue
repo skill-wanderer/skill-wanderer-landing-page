@@ -5,7 +5,7 @@
       <div class="hero-content">
         <h1>Privacy Policy</h1>
         <p class="hero-subtitle">How we protect and handle your information</p>
-        <p class="last-updated">Last updated: October 27, 2026</p>
+        <p class="last-updated">Last updated: December 21, 2026</p>
       </div>
     </section>
 
@@ -40,7 +40,7 @@
           <h3>Information You Provide Directly</h3>
           <p>Depending on which subdomains and features you use, we may collect the following types of information that you voluntarily provide:</p>
           <ul>
-            <li><strong>Contact Information:</strong> When you contact us through our contact form or subscribe to our newsletter on skill-wanderer.com, we collect your name and email address.</li>
+            <li><strong>Contact Information:</strong> When you contact us through our contact form, we collect your name and email address. When you subscribe to our newsletter on any of our sites, we collect your email address.</li>
             <li><strong>Account Information (The Dojo):</strong> When you register for an account on dojo.skill-wanderer.com, we collect your name, email address, and any profile information you provide. This data is managed by our self-hosted Keycloak identity service.</li>
             <li><strong>Learning Data (The Dojo):</strong> As you use the Dojo learning platform, we may collect data related to your course enrolments, learning progress, assessment results, and certificates earned. This data is used to provide and improve your learning experience.</li>
             <li><strong>Comments and Community Content (Wanderings):</strong> If you choose to comment or engage on wanderings.skill-wanderer.com, we collect the content you submit along with any identity information associated with your account (e.g., display name, email used to authenticate).</li>
@@ -98,7 +98,8 @@
             We take the security of your personal information seriously. We use industry-standard security measures to protect your data from unauthorised access, alteration, disclosure, or destruction. Different subdomains use different storage solutions, each selected for security and fitness for purpose:
           </p>
           <ul>
-            <li><strong>Main site (skill-wanderer.com):</strong> Contact form messages are delivered to our inbox through Web3Forms, a form delivery service. Newsletter subscriptions are stored with Resend, the email service we use to send our updates.</li>
+            <li><strong>Main site (skill-wanderer.com):</strong> Contact form messages are delivered to our inbox through Web3Forms, a form delivery service.</li>
+            <li><strong>Newsletter (all sites):</strong> Subscriptions from any of our sites are stored in our own database. We send our emails through Amazon Simple Email Service (Amazon SES). Subscriptions made before December 21, 2026 are still stored with Resend, our previous email service, until we move them to our database.</li>
             <li><strong>The Dojo (dojo.skill-wanderer.com):</strong> Account, authentication, and learning data is managed by our self-hosted Keycloak instance and associated databases. Your credentials are never shared with third-party identity providers. Learning progress and course data is stored in our own databases.</li>
             <li><strong>Wanderings (wanderings.skill-wanderer.com):</strong> Community content such as comments may be stored using a cloud database service.</li>
             <li><strong>Future subdomains:</strong> New services may use self-hosted databases, cloud services, or other storage solutions as appropriate. Regardless of the storage technology, the same security standards and privacy principles apply.</li>
@@ -128,7 +129,7 @@
           <h2>Sharing Your Information</h2>
           <p>We do not sell, trade, or otherwise transfer your personal information to third parties, except in the following limited circumstances:</p>
           <ul>
-            <li><strong>Service Providers:</strong> We may share information with trusted third-party service providers who assist us in operating our platform. These currently include Web3Forms (to deliver contact form messages) and Resend (to store newsletter subscriptions and send our emails), and may include other services as subdomains evolve. All providers are contractually or structurally bound to protect your data and may only use it to provide services to us.</li>
+            <li><strong>Service Providers:</strong> We may share information with trusted third-party service providers who assist us in operating our platform. These currently include Web3Forms (to deliver contact form messages), Amazon SES (to send our emails), and Cloudflare Turnstile (to keep bots off our newsletter forms), and may include other services as subdomains evolve. All providers are contractually or structurally bound to protect your data and may only use it to provide services to us.</li>
             <li><strong>Self-Hosted Services:</strong> Where we use self-hosted solutions (such as Keycloak), your data does not leave our infrastructure and is not shared with the software vendor.</li>
             <li><strong>Legal Requirements:</strong> We may disclose your information when required by law or to protect our rights, property, or safety, or that of others.</li>
             <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, or sale of assets, your information may be transferred as part of that transaction. We will notify you of any such change.</li>
@@ -189,7 +190,9 @@
           <ul>
             <li><strong>Keycloak (self-hosted):</strong> Identity and access management for the Dojo. Because it is self-hosted, no data is shared with Keycloak's creators (Red Hat). This instance is fully operated by us on our own infrastructure.</li>
             <li><strong>Web3Forms:</strong> Delivers messages from the contact form on the main site to our inbox, subject to Web3Forms' own privacy policy.</li>
-            <li><strong>Resend:</strong> Stores newsletter subscriptions from the main site and sends our emails, subject to Resend's own privacy policy.</li>
+            <li><strong>Amazon SES:</strong> Sends our emails, subject to Amazon Web Services' own privacy policy.</li>
+            <li><strong>Resend:</strong> Our previous email service. It still stores newsletter subscriptions made before December 21, 2026, until we move them to our own database, subject to Resend's own privacy policy.</li>
+            <li><strong>Cloudflare Turnstile:</strong> Checks that newsletter sign-ups come from people and not bots. It runs only when you submit a newsletter form, and uses technical signals such as your IP address and browser details. See <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">Cloudflare's Turnstile privacy terms</a>.</li>
             <li><strong>YouTube (Privacy-Enhanced Mode):</strong> Used for embedded video content across any subdomain. Cookies are only set if you actively play a video.</li>
           </ul>
           <p>
@@ -204,8 +207,8 @@
             Skill-Wanderer serves a global audience. Depending on which services and subdomains you use, your data may be processed in different locations:
           </p>
           <ul>
-            <li><strong>Self-hosted services</strong> (such as Keycloak on the Dojo) process your data on our own servers in the region where they are hosted.</li>
-            <li><strong>Cloud services</strong> (such as Web3Forms and Resend) may process data in the regions where each provider runs its infrastructure, in line with that provider's data processing terms.</li>
+            <li><strong>Self-hosted services</strong> (such as Keycloak on the Dojo and our newsletter list) process your data on our own servers in the region where they are hosted.</li>
+            <li><strong>Cloud services</strong> (such as Web3Forms, Amazon SES, and Cloudflare) may process data in the regions where each provider runs its infrastructure, in line with that provider's data processing terms.</li>
           </ul>
           <p>
             By using our services, you acknowledge that your information may be transferred to and processed in locations outside your country of residence. We take steps to ensure that your data is treated securely and in accordance with this Privacy Policy regardless of where it is processed.

@@ -1,8 +1,8 @@
-import { Resend } from 'resend'
 import { getHeader, setResponseHeader } from 'h3'
 import type { H3Event } from 'h3'
 import type { SubscribeRequest, SubscribeResponse } from '~/types'
-import { createSubscriptionWelcomeEmail } from '~/server/services/email/subscription'
+import { addSubscriber } from '~/server/services/newsletter'
+import { verifyTurnstile } from '~/server/services/turnstile'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_EMAIL_LENGTH = 254
@@ -14,20 +14,17 @@ const CACHE_CONTROL_HEADER = 'Cache-Control'
 const CACHE_CONTROL_VALUE = 'no-store'
 const RETRY_AFTER_HEADER = 'Retry-After'
 const SUBSCRIPTION_UNAVAILABLE_MESSAGE = 'Subscription service is temporarily unavailable.'
-const SUBSCRIPTION_FAILED_MESSAGE = 'Something went wrong. Please try again.'
+const SUBSCRIPTION_VERIFICATION_FAILED_MESSAGE = 'The security check failed. Please try again.'
 const SUBSCRIPTION_THROTTLED_MESSAGE = 'Please wait before trying again.'
-const RESEND_API_KEY_PLACEHOLDER = 'YOUR_RESEND_API_KEY'
 const SUBSCRIPTION_THROTTLE_WINDOW_MS = 60_000
-const SUBSCRIPTION_IDEMPOTENCY_PREFIX = 'skill-wanderer-subscribe'
-const SUBSCRIBE_CONFIRMED_MESSAGE = 'You are subscribed. We sent a welcome email to your inbox.'
-const SUBSCRIBE_ACCEPTED_MESSAGE = 'You are subscribed. The welcome email could not be sent right now, but your subscription is active.'
+const SUBSCRIBED_MESSAGE = 'You are subscribed. A welcome email is on its way to your inbox.'
+const ALREADY_SUBSCRIBED_MESSAGE = 'You are already subscribed. Nothing more to do.'
 
 const subscriptionThrottle = new Map<string, number>()
 
 type SubscribeFailureResponse = Extract<SubscribeResponse, { ok: false }>
 type SubscribeSuccessResponse = Extract<SubscribeResponse, { ok: true }>
 type SubscribeLogLevel = 'info' | 'warn' | 'error'
-type WelcomeEmail = ReturnType<typeof createSubscriptionWelcomeEmail>
 
 const maskEmail = (email: string) => {
   const [localPart = '', domain = ''] = email.split('@')
@@ -61,22 +58,6 @@ const getRetryAfterMs = (now: number, lastAttemptAt: number) =>
   Math.max(SUBSCRIPTION_THROTTLE_WINDOW_MS - (now - lastAttemptAt), 0)
 
 const toRetryAfterSeconds = (retryAfterMs: number) => Math.max(Math.ceil(retryAfterMs / 1000), 1)
-
-const encodeHex = (buffer: ArrayBuffer) =>
-  Array.from(new Uint8Array(buffer), (byte) => byte.toString(16).padStart(2, '0')).join('')
-
-// Resend keeps an idempotency key for 24 hours and rejects a reuse whose payload differs
-// (409 invalid_idempotent_request). Hashing the whole payload, recipient included, still
-// stops duplicate welcome emails but lets a changed template through.
-const createWelcomeEmailIdempotencyKey = async (welcomeEmail: WelcomeEmail) => {
-  const digest = await globalThis.crypto.subtle.digest(
-    'SHA-256',
-    new TextEncoder().encode(JSON.stringify(welcomeEmail))
-  )
-  const fingerprint = encodeHex(digest).slice(0, 32)
-
-  return `${SUBSCRIPTION_IDEMPOTENCY_PREFIX}:${fingerprint}`
-}
 
 const pickRuntimeString = (...values: unknown[]) =>
   values.find((value): value is string => typeof value === 'string' && value.trim().length > 0)?.trim()
@@ -141,83 +122,6 @@ const getSubscribeSource = (value: unknown): NonNullable<SubscribeRequest['sourc
   return 'unknown'
 }
 
-const getProviderErrorMetadata = (error: unknown) => {
-  if (!error || typeof error !== 'object') {
-    return {
-      providerCode: 'UNKNOWN_PROVIDER_ERROR',
-      providerStatusCode: undefined as number | undefined
-    }
-  }
-
-  const maybeError = error as {
-    name?: unknown
-    code?: unknown
-    statusCode?: unknown
-  }
-
-  return {
-    providerCode:
-      typeof maybeError.code === 'string'
-        ? maybeError.code
-        : typeof maybeError.name === 'string'
-          ? maybeError.name
-          : 'UNKNOWN_PROVIDER_ERROR',
-    providerStatusCode: typeof maybeError.statusCode === 'number' ? maybeError.statusCode : undefined
-  }
-}
-
-const isExistingContactError = (error: unknown) => {
-  if (!error || typeof error !== 'object') {
-    return false
-  }
-
-  const message = (error as { message?: unknown }).message
-
-  return typeof message === 'string' && /already (exists|registered|subscribed)/i.test(message)
-}
-
-const sendWelcomeEmail = async (
-  resend: Resend,
-  context: {
-    email: string
-    fromEmail: string
-    replyToEmail?: string
-    requestId: string
-    maskedEmail: string
-    source: string
-  }
-) => {
-  const logWelcomeFailure = (error: unknown) => {
-    const { providerCode, providerStatusCode } = getProviderErrorMetadata(error)
-
-    logSubscribeEvent('error', {
-      event: 'subscribe.welcome_email_failed',
-      requestId: context.requestId,
-      maskedEmail: context.maskedEmail,
-      source: context.source,
-      providerCode,
-      providerStatusCode
-    })
-  }
-
-  try {
-    const welcomeEmail = createSubscriptionWelcomeEmail(context.email, context.fromEmail, context.replyToEmail)
-    const { data, error } = await resend.emails.send(welcomeEmail, {
-      idempotencyKey: await createWelcomeEmailIdempotencyKey(welcomeEmail)
-    })
-
-    if (error || !data) {
-      logWelcomeFailure(error)
-      return false
-    }
-
-    return true
-  } catch (error) {
-    logWelcomeFailure(error)
-    return false
-  }
-}
-
 const respondFailure = (
   event: H3Event,
   startedAt: number,
@@ -226,8 +130,8 @@ const respondFailure = (
   context: {
     maskedEmail?: string
     source?: string
-    providerCode?: string
-    providerStatusCode?: number
+    turnstileErrors?: string
+    error?: string
     level?: SubscribeLogLevel
   } = {}
 ): SubscribeFailureResponse => {
@@ -245,8 +149,8 @@ const respondFailure = (
     maskedEmail: context.maskedEmail,
     source: context.source,
     retryAfterSeconds,
-    providerCode: context.providerCode,
-    providerStatusCode: context.providerStatusCode
+    turnstileErrors: context.turnstileErrors,
+    error: context.error
   })
 
   return {
@@ -417,15 +321,12 @@ export default defineEventHandler(async (event): Promise<SubscribeResponse> => {
     )
   }
 
-  subscriptionThrottle.set(clientThrottleKey, now)
-
   const runtimeConfig = useRuntimeConfig(event)
-  const resendApiKey = pickRuntimeString(runtimeConfig.resendApiKey)
-  const resendFromEmail = pickRuntimeString(runtimeConfig.resendFromEmail)
-  const resendReplyToEmail = pickRuntimeString(runtimeConfig.resendReplyToEmail)
-  const resendSegmentId = pickRuntimeString(runtimeConfig.resendSegmentId)
+  const newsletterApiUrl = pickRuntimeString(runtimeConfig.newsletterApiUrl)
+  const newsletterSiteKey = pickRuntimeString(runtimeConfig.newsletterSiteKey)
+  const turnstileSecretKey = pickRuntimeString(runtimeConfig.turnstileSecretKey)
 
-  if (!resendApiKey || resendApiKey === RESEND_API_KEY_PLACEHOLDER || !resendFromEmail) {
+  if (!newsletterApiUrl || !newsletterSiteKey) {
     return respondFailure(
       event,
       startedAt,
@@ -446,90 +347,68 @@ export default defineEventHandler(async (event): Promise<SubscribeResponse> => {
   }
 
   try {
-    const resend = new Resend(resendApiKey)
+    if (turnstileSecretKey) {
+      const { passed, errors } = await verifyTurnstile(turnstileSecretKey, body.turnstileToken)
 
-    const { data: contact, error: contactError } = await resend.contacts.create({
-      email,
-      unsubscribed: false,
-      ...(resendSegmentId ? { segments: [{ id: resendSegmentId }] } : {})
-    })
+      if (!passed) {
+        return respondFailure(
+          event,
+          startedAt,
+          requestId,
+          {
+            httpStatus: 403,
+            status: 'failed',
+            code: 'SUBSCRIBE_VERIFICATION_FAILED',
+            message: SUBSCRIPTION_VERIFICATION_FAILED_MESSAGE,
+            retryable: true
+          },
+          {
+            maskedEmail,
+            source,
+            turnstileErrors: errors.join(',')
+          }
+        )
+      }
+    }
 
-    if (contactError && !isExistingContactError(contactError)) {
-      const { providerCode, providerStatusCode } = getProviderErrorMetadata(contactError)
+    // Counted only now, so that a visitor whose security check failed can try again at once.
+    subscriptionThrottle.set(clientThrottleKey, now)
 
+    const outcome = await addSubscriber(newsletterApiUrl, newsletterSiteKey, email)
+
+    if (outcome === 'invalid_email') {
       return respondFailure(
         event,
         startedAt,
         requestId,
         {
-          httpStatus: 502,
-          status: 'failed',
-          code: 'SUBSCRIBE_CONTACT_REJECTED',
-          message: SUBSCRIPTION_FAILED_MESSAGE,
-          retryable: true
+          httpStatus: 400,
+          status: 'invalid',
+          code: 'SUBSCRIBE_INVALID_EMAIL',
+          message: 'Please enter a valid email address.',
+          retryable: false
         },
         {
           maskedEmail,
-          source,
-          providerCode,
-          providerStatusCode,
-          level: 'error'
+          source
         }
       )
     }
-
-    if (!contact && !contactError) {
-      return respondFailure(
-        event,
-        startedAt,
-        requestId,
-        {
-          httpStatus: 502,
-          status: 'failed',
-          code: 'SUBSCRIBE_PROVIDER_NO_DATA',
-          message: SUBSCRIPTION_FAILED_MESSAGE,
-          retryable: true
-        },
-        {
-          maskedEmail,
-          source,
-          level: 'error'
-        }
-      )
-    }
-
-    // The contact is stored in Resend at this point, so a welcome email failure
-    // must not fail the subscription itself.
-    const welcomeEmailDelivered = await sendWelcomeEmail(resend, {
-      email,
-      fromEmail: resendFromEmail,
-      replyToEmail: resendReplyToEmail,
-      requestId,
-      maskedEmail,
-      source
-    })
 
     return respondSuccess(
       event,
       startedAt,
       requestId,
-      welcomeEmailDelivered
-        ? {
-            status: 'confirmed',
-            message: SUBSCRIBE_CONFIRMED_MESSAGE
-          }
-        : {
-            status: 'accepted',
-            message: SUBSCRIBE_ACCEPTED_MESSAGE
-          },
+      {
+        status: outcome,
+        message: outcome === 'subscribed' ? SUBSCRIBED_MESSAGE : ALREADY_SUBSCRIBED_MESSAGE
+      },
       {
         maskedEmail,
         source
       }
     )
   } catch (error) {
-    const { providerCode, providerStatusCode } = getProviderErrorMetadata(error)
-
     return respondFailure(
       event,
       startedAt,
@@ -544,8 +423,7 @@ export default defineEventHandler(async (event): Promise<SubscribeResponse> => {
       {
         maskedEmail,
         source,
-        providerCode,
-        providerStatusCode,
+        error: String(error),
         level: 'error'
       }
     )

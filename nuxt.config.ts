@@ -67,11 +67,12 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    resendApiKey: process.env.NUXT_RESEND_API_KEY || process.env.RESEND_API_KEY || '',
-    resendFromEmail: process.env.NUXT_RESEND_FROM_EMAIL || process.env.RESEND_FROM_EMAIL || '',
-    resendReplyToEmail: process.env.NUXT_RESEND_REPLY_TO_EMAIL || process.env.RESEND_REPLY_TO_EMAIL || '',
-    resendSegmentId: process.env.NUXT_RESEND_SEGMENT_ID || process.env.RESEND_SEGMENT_ID || '',
+    // Subscribers go to Skill-Wanderer's newsletter service, which keeps the list and sends the emails.
+    newsletterApiUrl: process.env.NUXT_NEWSLETTER_API_URL || 'https://newsletter.skill-wanderer.com',
+    newsletterSiteKey: process.env.NUXT_NEWSLETTER_SITE_KEY || '',
+    turnstileSecretKey: process.env.NUXT_TURNSTILE_SECRET_KEY || '',
     public: {
+      turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
       web3forms: {
         accessKey: process.env.NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY
       },
