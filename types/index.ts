@@ -43,9 +43,12 @@ export interface SubscribeRequest {
   email: string
   /** Path of the page the form was sent from, such as '/about'. */
   source?: string
+  /** From utils/turnstile.ts. Required once Turnstile's keys are set. */
+  turnstileToken?: string
 }
 
-export type SubscribeSuccessStatus = 'accepted' | 'confirmed'
+/** Someone who was on the list already gets no second welcome email. */
+export type SubscribeSuccessStatus = 'subscribed' | 'already_subscribed'
 
 export type SubscribeFailureStatus = 'invalid' | 'throttled' | 'unavailable' | 'failed'
 
@@ -56,9 +59,7 @@ export type SubscribeFailureCode =
   | 'SUBSCRIBE_EMAIL_TOO_LONG'
   | 'SUBSCRIBE_THROTTLED'
   | 'SUBSCRIBE_CONFIG_MISSING'
-  | 'SUBSCRIBE_PROVIDER_REJECTED'
-  | 'SUBSCRIBE_CONTACT_REJECTED'
-  | 'SUBSCRIBE_PROVIDER_NO_DATA'
+  | 'SUBSCRIBE_VERIFICATION_FAILED'
   | 'SUBSCRIBE_PROVIDER_EXCEPTION'
 
 export type SubscribeResponse =

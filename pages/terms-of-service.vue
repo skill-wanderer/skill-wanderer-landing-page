@@ -5,7 +5,7 @@
       <div class="hero-content">
         <h1>Terms of Service</h1>
         <p class="hero-subtitle">The terms governing your use of our platform and services</p>
-        <p class="last-updated">Last updated: October 27, 2026</p>
+        <p class="last-updated">Last updated: December 21, 2026</p>
       </div>
     </section>
 
@@ -228,7 +228,7 @@
             <li>The uninterrupted or error-free operation of any subdomain</li>
             <li>The results that may be obtained from the use of the Services</li>
             <li>The suitability of the Services for any particular purpose</li>
-            <li>The security of third-party services integrated into our subdomains (such as Web3Forms, Resend, or YouTube)</li>
+            <li>The security of third-party services integrated into our subdomains (such as Web3Forms, Amazon SES, Cloudflare Turnstile, or YouTube)</li>
           </ul>
         </div>
 
@@ -243,7 +243,7 @@
             <li>Any unauthorized access to or use of our servers and/or personal information</li>
             <li>Any interruption or cessation of transmission to or from our Services</li>
             <li>Any bugs, viruses, trojan horses, or similar that may be transmitted by any third party</li>
-            <li>Any issues arising from third-party services integrated into our platform (such as Web3Forms, Resend, Keycloak, or YouTube)</li>
+            <li>Any issues arising from third-party services integrated into our platform (such as Web3Forms, Amazon SES, Cloudflare Turnstile, Keycloak, or YouTube)</li>
           </ul>
         </div>
 

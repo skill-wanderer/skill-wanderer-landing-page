@@ -29,6 +29,8 @@
               <span v-else>Subscribing...</span>
             </button>
           </div>
+          <!-- Turnstile's widget, which stays empty unless Cloudflare wants a click -->
+          <div ref="turnstileBox" class="turnstile-box"></div>
         </form>
 
         <div
@@ -66,6 +68,8 @@ const isSubmitting = ref(false)
 const message = ref('')
 const messageType = ref<'success' | 'error' | 'info'>('success')
 const isPageUnloading = ref(false)
+const turnstileBox = ref<HTMLElement | null>(null)
+const { turnstileSiteKey } = useRuntimeConfig().public
 const route = useRoute()
 
 const trimmedEmail = computed(() => email.value.trim())
@@ -102,7 +106,7 @@ const isSubscribeResponse = (value: unknown): value is SubscribeResponse => {
   }
 
   if (payload.ok) {
-    return payload.status === 'accepted' || payload.status === 'confirmed'
+    return payload.status === 'subscribed' || payload.status === 'already_subscribed'
   }
 
   const validFailureStatuses = new Set(['invalid', 'throttled', 'unavailable', 'failed'])
@@ -192,6 +196,19 @@ const handleSubscribe = async () => {
   isPageUnloading.value = false
   isSubmitting.value = true
   message.value = ''
+
+  let turnstileToken: string | undefined
+  if (turnstileSiteKey && turnstileBox.value) {
+    try {
+      turnstileToken = await getTurnstileToken(turnstileSiteKey, turnstileBox.value)
+    } catch {
+      message.value = 'The security check failed. Please try again, or pause your ad blocker for this page.'
+      messageType.value = 'error'
+      isSubmitting.value = false
+      return
+    }
+  }
+
   setPendingRequestMarker()
 
   const controller = new AbortController()
@@ -210,7 +227,8 @@ const handleSubscribe = async () => {
       signal: controller.signal,
       body: JSON.stringify({
         email: normalizedEmail,
-        source: subscribeSource.value
+        source: subscribeSource.value,
+        turnstileToken
       })
     })
 
@@ -223,14 +241,14 @@ const handleSubscribe = async () => {
       return
     }
 
-    if (result.ok && result.status === 'confirmed') {
+    if (result.ok && result.status === 'subscribed') {
       message.value = result.message
       messageType.value = 'success'
       email.value = ''
       return
     }
 
-    if (result.ok && result.status === 'accepted') {
+    if (result.ok && result.status === 'already_subscribed') {
       message.value = result.message
       messageType.value = 'info'
       email.value = ''
@@ -299,6 +317,11 @@ const handleSubscribe = async () => {
   max-width: 500px;
   margin: 0 auto;
   flex-wrap: wrap;
+}
+
+.turnstile-box {
+  display: flex;
+  justify-content: center;
 }
 
 .email-input {
