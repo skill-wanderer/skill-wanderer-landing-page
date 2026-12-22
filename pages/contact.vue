@@ -342,7 +342,7 @@ const hireTopics = [
   { value: 'simple-website', label: 'A simple website on the $20 a month Simple Website Plan' },
   { value: 'ai', label: 'An AI tool for my students or clients' },
   { value: 'booking-payments-automation', label: 'Booking, payments or automation' },
-  { value: 'app-platform', label: 'An app or a bigger platform' },
+  { value: 'app-platform', label: 'A mobile app, web app or bigger platform' },
   { value: 'not-sure', label: 'Not sure yet, I just have an idea' }
 ]
 
@@ -567,7 +567,7 @@ const faqs = ref<{ audience: 'hire' | 'join'; question: string; answer: string }
   {
     audience: 'hire',
     question: "What kind of projects do you take on?",
-    answer: "Websites for your business or practice, AI tools for your students or clients, booking and payments, small automations, and apps, games or bigger platforms when you are ready. Every project is custom-built, and we explain everything in plain language."
+    answer: "Websites for your business or practice, AI tools for your students or clients, booking and payments, small automations, and mobile apps, web apps, games or bigger platforms when you are ready. Every project is custom-built, and we explain everything in plain language."
   },
   {
     audience: 'hire',

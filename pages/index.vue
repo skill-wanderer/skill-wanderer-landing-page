@@ -57,8 +57,8 @@
             <h3><span aria-hidden="true">🛠️</span> A technical partner on a small budget</h3>
             <p>
               Solo founders, coaches, writers, small businesses and non-profits get the product, architecture and
-              planning help that is usually out of reach on a small budget, with websites and AI tools built to fit:
-              a free prototype first and no development fee.
+              planning help that is usually out of reach on a small budget, with websites, mobile apps and AI tools
+              built to fit: a free prototype first and no development fee.
             </p>
           </div>
           <div class="mission-why-card">
@@ -355,8 +355,8 @@
           <span class="problem-icon" aria-hidden="true">💡</span>
           <h4>"I have an idea, but where do I start?"</h4>
           <p>
-            Maybe it's an AI practice assignment for your students, or a booking page for your clients.
-            You can picture it, but you don't know what it takes.
+            Maybe it's an AI practice assignment for your students, a booking page for your clients, or a mobile
+            app of your own. You can picture it, but you don't know what it takes.
           </p>
         </div>
         <div class="problem-card">
@@ -728,6 +728,7 @@ useSEO({
     'no development fee',
     'no vendor lock-in',
     'AI tools for educators',
+    'mobile app for small business',
   ],
   type: 'website',
   structuredData: [
@@ -735,7 +736,7 @@ useSEO({
     createFAQSchema([
       {
         question: 'What does Skill-Wanderer do?',
-        answer: 'Skill-Wanderer is a business with a mission: it helps people with limited resources. For solo founders, freelancers, coaches, consultants, writers and small businesses on small budgets, we act as a technical partner, not just a developer: we help decide what to build, choose tech that fits the budget and plan the work, then build the website or AI tool, starting with a free working prototype and no development fee. The monthly fees from that work fund free courses, guidance and real project experience for self-learners and lifelong learners.'
+        answer: 'Skill-Wanderer is a business with a mission: it helps people with limited resources. For solo founders, freelancers, coaches, consultants, writers and small businesses on small budgets, we act as a technical partner, not just a developer: we help decide what to build, choose tech that fits the budget and plan the work, then build the website, mobile app or AI tool, starting with a free working prototype and no development fee. The monthly fees from that work fund free courses, guidance and real project experience for self-learners and lifelong learners.'
       },
       {
         question: 'Why a business and not a charity?',

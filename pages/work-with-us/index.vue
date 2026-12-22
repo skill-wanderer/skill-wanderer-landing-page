@@ -7,8 +7,8 @@
       <p>
         We help solo founders, freelancers, coaches, consultants, writers and small businesses at the early stage
         decide what to build, choose tech that fits their budget, and plan the way there. Then we build it, from
-        websites and AI tools to booking and payments, and stay on to look after it as it grows. You see a free
-        working prototype first, and there is no development fee.
+        websites, booking and payments to mobile apps and AI tools, and stay on to look after it as it grows. You
+        see a free working prototype first, and there is no development fee.
       </p>
       <div class="hero-actions">
         <NuxtLink to="/contact" class="btn btn-primary">Tell Us About Your Idea</NuxtLink>
@@ -502,7 +502,7 @@
 
 <script setup lang="ts">
 useSEO({
-  title: 'Technical Partner for Websites & AI Tools | Skill-Wanderer',
+  title: 'Technical Partner for Websites, Apps & AI | Skill-Wanderer',
   description:
     'A technical partner for early-stage founders and small businesses. We plan the product and tech with you, then build it, starting with a free prototype.',
   image: '/cropped-skill-wanderer-logo-768x256.webp',
@@ -511,6 +511,7 @@ useSEO({
     'website for small business',
     'website for coaches',
     'website for consultants',
+    'mobile app for small business',
     'AI tools for teachers',
     'booking and payments website',
     'tech partner',

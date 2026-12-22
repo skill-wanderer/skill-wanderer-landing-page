@@ -424,9 +424,9 @@
 useSEO({
   title: 'Client Projects | Skill-Wanderer',
   description:
-    'Websites and AI tools built for speakers, artists, coaches, consultants, non-profits and start-ups, with what the clients said afterwards. No development fee, no lock-in.',
+    'Websites, AI tools and a mobile game built for coaches, speakers, artists, non-profits and start-ups, plus what clients said. No development fee, no lock-in.',
   image: '/cropped-skill-wanderer-logo-768x256.webp',
-  keywords: ['client projects', 'website for coaches', 'website for speakers', 'website for consultants', 'AI learning tool', 'non-profit website', 'case studies', 'no development fee'],
+  keywords: ['client projects', 'website for coaches', 'website for speakers', 'website for consultants', 'AI learning tool', 'mobile game development', 'non-profit website', 'case studies', 'no development fee'],
   structuredData: createBreadcrumbSchema([
     { name: 'Home', url: 'https://skill-wanderer.com/' },
     { name: 'Work With Us', url: 'https://skill-wanderer.com/work-with-us' },

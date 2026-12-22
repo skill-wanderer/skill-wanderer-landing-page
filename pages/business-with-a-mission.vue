@@ -70,9 +70,9 @@
             with limited resources, with the help of today's technology, especially AI.
           </p>
           <p>
-            AI changed what a small team can do. Websites and tools that once needed an agency budget can now be
-            built quickly and well, and the servers we already run for the platform have room to spare. That lets us
-            price our work for small budgets and still earn enough to keep the mission going.
+            AI changed what a small team can do. Websites, apps and tools that once needed an agency budget can now
+            be built quickly and well, and the servers we already run for the platform have room to spare. That lets
+            us price our work for small budgets and still earn enough to keep the mission going.
           </p>
           <p>
             Instead of asking for help, we earn our way, by solving a real problem for people who are short on

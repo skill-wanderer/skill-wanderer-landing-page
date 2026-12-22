@@ -2,8 +2,8 @@
   <footer>    <div class="footer-content">
       <p class="footer-one-liner">
         A business with a mission. We're a technical partner for early ideas on small budgets, planning
-        and building websites and AI tools with you: a free working prototype first, no development fee and no
-        lock-in. That work keeps practical education free for everyone who keeps learning.
+        and building websites, mobile apps and AI tools with you: a free working prototype first, no development
+        fee and no lock-in. That work keeps practical education free for everyone who keeps learning.
       </p>
       <p class="footer-email">
         Email the Guild Master: <a href="mailto:quan.nguyen@skill-wanderer.com">quan.nguyen@skill-wanderer.com</a>

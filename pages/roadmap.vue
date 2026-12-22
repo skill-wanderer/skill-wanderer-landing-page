@@ -42,8 +42,8 @@
                 <p class="card-subtitle">To make free education sustainable</p>
                 <p class="card-description">
                   We help solo founders, freelancers, coaches, writers, small businesses and non-profits get the
-                  websites and AI tools they need at a price they can carry: a free working prototype first, no
-                  development fee, then a <NuxtLink to="/work-with-us/service-model#plans">monthly plan</NuxtLink>,
+                  websites, mobile apps and AI tools they need at a price they can carry: a free working prototype
+                  first, no development fee, then a <NuxtLink to="/work-with-us/service-model#plans">monthly plan</NuxtLink>,
                   down to $20 a month plus your own domain for a simple website.
                 </p>
                 <p class="card-description">

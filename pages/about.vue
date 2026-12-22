@@ -164,7 +164,7 @@
           <div class="impact-step">
             <span class="impact-step-number">1</span>
             <h3>Technical partnership</h3>
-            <p>Planning, websites and AI tools for small budgets, kept running by a monthly fee.</p>
+            <p>Planning, websites, mobile apps and AI tools for small budgets, kept running by a monthly fee.</p>
           </div>
           <div class="impact-step">
             <span class="impact-step-number">2</span>
